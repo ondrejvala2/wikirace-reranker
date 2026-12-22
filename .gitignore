@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Downloaded data and models (./download.sh puts them here)
+/data
+/checkpoints
+*.pt
+
+# Run outputs
+game_logs/
+results/raw/
+
+# Secrets
+.env

@@ -1,0 +1,3 @@
+[submodule "external/LLM-WikiRace-Benchmark"]
+	path = external/LLM-WikiRace-Benchmark
+	url = https://github.com/JuliuszZiomek/LLM-WikiRace-Benchmark

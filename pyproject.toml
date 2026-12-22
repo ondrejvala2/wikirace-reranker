@@ -1,0 +1,48 @@
+[project]
+name = "wikiagent"
+version = "1.0.0"
+description = "A small model that plays the Wikipedia game. Race it against any LLM."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "llm-wikirace",
+    "numpy>=2.2",
+    "scipy>=1.15",
+    "pandas>=2.3",
+    "pyarrow>=18",
+    "torch>=2.6",
+    "sentence-transformers>=4",
+    "pyyaml>=6",
+    "tqdm>=4.67",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.9"]
+
+[tool.uv.sources]
+llm-wikirace = { path = "external/LLM-WikiRace-Benchmark", editable = true }
+torch = { index = "pytorch-cpu" }  # runs on a laptop CPU: no 3 GB of CUDA wheels
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/wikiagent"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["external"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
